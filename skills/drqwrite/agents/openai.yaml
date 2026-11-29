@@ -1,0 +1,4 @@
+interface:
+  display_name: "DrqWrite"
+  short_description: "把公众号素材写成开头抓人、讲透缘由、可以直接照读的视频号口播稿"
+  default_prompt: "用 $drqwrite 把下面的素材写成一篇视频号口播文案，直接给我正文。"

@@ -6,6 +6,7 @@
 
 | 技能 | 用途 |
 | --- | --- |
+| [DrqWrite](skills/drqwrite/SKILL.md) | 将公众号文章或话题素材写成视频号口播稿，前五秒点出痛点，用素材讲清依据，每段三到四句，数字用汉字 |
 | [百万播放爆款开头](skills/million-view-opening-hooks/SKILL.md) | 使用连环否定、一招搞定、只问不答、树立敌人、放大损失五种结构，设计黄金 3 秒和前 12 秒承接 |
 | [抖音爆款策划师](skills/douyin-viral-planner/SKILL.md) | 策划抖音选题、口播脚本、黄金 3 秒、分镜、标题封面、互动收尾和发布测试 |
 | [一流编导改脚本](skills/cut-spoken-script/SKILL.md) | 先删到不能再删，用动作与证据替代形容词，再把行业大词改成用户会说的话 |
