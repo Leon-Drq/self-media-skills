@@ -1,0 +1,4 @@
+interface:
+  display_name: "Q叔的公众号案例分享"
+  short_description: "只给主题，查实案例、配图做动图，写成像朋友分享的完整公众号图文"
+  default_prompt: "请用 $qshu-wechat-cases 把这个主题写成一篇带真实配图、能直接阅读和编辑的公众号文章。"
