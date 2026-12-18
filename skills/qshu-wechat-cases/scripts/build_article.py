@@ -151,6 +151,25 @@ def paragraph(item, *, first_signoff=False):
     return f'<p style="{style}">{fmt}</p>', text, info
 
 
+def picture_spacing(blocks):
+    """Count prose runs before, between and after inline pictures for editorial review."""
+    runs = [0]
+    for block in blocks:
+        if "image" in block:
+            runs.append(0)
+        elif "p" in block and not block.get("signoff"):
+            runs[-1] += 1
+    return {
+        "before_first": runs[0],
+        "longest": max(runs),
+        "review": [
+            {"after_image": index, "paragraphs": count}
+            for index, count in enumerate(runs)
+            if count > (2 if index == 0 else 3)
+        ],
+    }
+
+
 def render(root, data, dest):
     title, account = required(data, "title"), data.get("account", "").strip() or "图文试稿"
     day = date.fromisoformat(required(data, "date"))
@@ -260,7 +279,8 @@ def render(root, data, dest):
             archive.write(dest / filename, filename)
     return dict(sections=section_count, paragraphs=len(analysis["paragraphs"]),
                 characters=sum(len("".join(p["text"].split())) for p in analysis["paragraphs"]),
-                images=len(pictures), animations=sum(p["frames"] > 1 for p in pictures))
+                images=len(pictures), animations=sum(p["frames"] > 1 for p in pictures),
+                picture_spacing=picture_spacing(data["blocks"]))
 
 
 def build(source, out):
