@@ -133,7 +133,7 @@ def picture_html(item, meta):
     return markup, md
 
 
-def paragraph(item):
+def paragraph(item, *, first_signoff=False):
     text = required(item, "p")
     if re.search(r"点赞数参考.{0,32}查阅|此处放图|待插图", text):
         raise ValueError("请去掉正文中的内部备注或占位符")
@@ -147,7 +147,7 @@ def paragraph(item):
         fmt = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
         plain = text.replace("**", "")
     info = dict(text=plain, role=required(item, "role"), gain=required(item, "gain"))
-    style = PARA + (";margin-top:32px" if item.get("signoff") else "")
+    style = PARA + (";margin-top:32px" if first_signoff else "")
     return f'<p style="{style}">{fmt}</p>', text, info
 
 
@@ -167,9 +167,15 @@ def render(root, data, dest):
     pictures, body, markdown = [], [], ["# " + title]
     outline = [f"# {title}", analysis["thesis"], "## 读完这篇文章", *gains]
     section_count = 0
+    in_signoff = False
     for i, item in enumerate(data["blocks"]):
         if len(set(item) & {"image", "h2", "p"}) != 1:
             raise ValueError(f"第 {i+1} 个内容块只能有一个类型")
+        signoff = item.get("signoff", False)
+        if not isinstance(signoff, bool) or (signoff and "p" not in item):
+            raise ValueError("signoff 只能用于文字段落，值为 true 或 false")
+        if in_signoff and not signoff:
+            raise ValueError("账号落款应连续放在文末")
         if "image" in item:
             meta, raw = inspect_picture(root, item, f"配图/{len(pictures)+1:02d}", sources)
             (dest / meta["file"]).write_bytes(raw)
@@ -191,12 +197,18 @@ def render(root, data, dest):
             elif "likes_min" in item:
                 outline.append(f"点赞数至少 {likes}，口径见核验记录")
         else:
-            if item.get("signoff") and i != len(data["blocks"])-1:
-                raise ValueError("账号落款应单独放在文末")
-            markup, md, note = paragraph(item)
+            first_signoff = signoff and not in_signoff
+            if first_signoff:
+                if not analysis["paragraphs"]:
+                    raise ValueError("落款前需要正文")
+                body.append("<section>")
+                in_signoff = True
+            markup, md, note = paragraph(item, first_signoff=first_signoff)
             analysis["paragraphs"].append(note)
         body.append(markup)
         markdown.append(md)
+    if in_signoff:
+        body.append("</section>")
     if not pictures or not analysis["paragraphs"]:
         raise ValueError("需要正文和配图")
     if not section_count:

@@ -76,7 +76,7 @@ body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 #body p:has(>em:only-child),#body p:has(>em:only-child) em{
  font:inherit;font-size:13px;line-height:1.65;color:#666;letter-spacing:.25px;text-align:center;font-style:normal}
 #body p:has(>em:only-child){margin:6px 0 18px}
-#body>section:last-child>p:last-child:not(:has(img,em)),#body>p:last-child:not(:has(img,em)){margin-top:32px}
+#body>section>section:last-child>p:first-child{margin-top:32px}
 #viewMode,.tag,.paragraph-jump,.overview-section-title,.overview-brief h3{color:#24745c}
 .overview-top,#viewMode{border-color:#3fa080}
 #mobileAuthor{display:none}
