@@ -8,6 +8,7 @@
 | --- | --- |
 | [Q叔的公众号案例分享](skills/qshu-wechat-cases/SKILL.md) | 把新模型发布、科技新闻、AI 玩法或口播写成公众号图文。新品稿先讲发布和改进，再讲应用、价格与上手方法。玩法盘点从画面切入。附可编辑稿、离线图文及素材包，支持微信草稿复盘 |
 | [DrqWrite](skills/drqwrite/SKILL.md) | 将公众号文章或话题素材写成视频号口播稿，前五秒点出痛点，用素材讲清依据，每段三到四句，数字用汉字 |
+| [X 链接转口播](skills/x-to-koubo/SKILL.md) | 发一条 X 或 Twitter 帖子链接，核对原帖、演示和关键数据，生成约 60 秒的中文口播稿，附标题、封面短句、画面提示和来源 |
 | [百万播放爆款开头](skills/million-view-opening-hooks/SKILL.md) | 使用连环否定、一招搞定、只问不答、树立敌人、放大损失五种结构，设计黄金 3 秒和前 12 秒承接 |
 | [抖音爆款策划师](skills/douyin-viral-planner/SKILL.md) | 策划抖音选题、口播脚本、黄金 3 秒、分镜、标题封面、互动收尾和发布测试 |
 | [一流编导改脚本](skills/cut-spoken-script/SKILL.md) | 先删到不能再删，用动作与证据替代形容词，再把行业大词改成用户会说的话 |

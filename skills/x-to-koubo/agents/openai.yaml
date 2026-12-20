@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 链接转口播"
+  short_description: "发一条 X 推文链接，核对原帖和演示，写成能直接录的中文短视频口播稿"
+  default_prompt: "用 $x-to-koubo 将这条 X 链接写成约 60 秒的中文口播稿，附标题、封面短句、画面提示和来源。"
