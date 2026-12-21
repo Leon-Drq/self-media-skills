@@ -1,4 +1,4 @@
 interface:
   display_name: "Q叔的公众号案例分享"
-  short_description: "把新模型发布、科技新闻、AI 案例或口播写成朋友式公众号图文，也能对照草稿复盘"
+  short_description: "写有真实配图的科技公众号文章，用可比成绩和案例讲清新模型，也能写玩法盘点和复盘草稿"
   default_prompt: "请用 $qshu-wechat-cases 把这个主题写成一篇带真实配图、能直接阅读和编辑的公众号文章。"

@@ -14,8 +14,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from PIL import Image, ImageChops, ImageSequence
 
 BASE = "padding:0 16px;color:#333;font-size:15px;line-height:1.75;letter-spacing:1px;overflow-wrap:anywhere"
-PARA = "margin:8px 0 16px;font-size:15px;color:#333;line-height:1.75;letter-spacing:1px"
-HEADING = "margin:32px 0 14px;font-weight:700;color:#3fa080;font-size:18px;letter-spacing:.35px;line-height:1.55"
+PARA = "margin:8px 0 16px"
+HEADING = "margin:32px 0 14px;font-weight:700;color:#3fa080;font-size:18px;letter-spacing:.35px;line-height:1.55;text-wrap:balance"
 CAPTION = "margin:6px 0 18px;text-align:center;color:#666;font-size:13px;letter-spacing:.25px;line-height:1.65"
 CSS = """
 *{box-sizing:border-box}body{margin:0;background:white;color:#232523;
@@ -23,7 +23,7 @@ font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 main{max-width:672px;margin:auto;padding:26px 0 70px}
 h1{margin:0 16px 12px;font-size:25px;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
 .by{margin:0 16px 24px;color:#537998;font-size:14px}time{color:#888;margin-left:12px;font-size:13px}
-@media(max-width:520px){h1{font-size:clamp(18px,5.6vw,22px)}main{padding-top:18px}}
+@media(max-width:520px){h1{font-size:clamp(17px,4.96vw,21px)}main{padding-top:18px}}
 """
 EDITOR = """
 <header style="position:fixed;bottom:0;left:0;right:0;padding:10px 2px;background:#eef7f2;text-align:center;font-size:12px">
@@ -186,10 +186,13 @@ def render(root, data, dest):
     pictures, body, markdown = [], [], ["# " + title]
     outline = [f"# {title}", analysis["thesis"], "## 读完这篇文章", *gains]
     section_count = 0
+    case_count = 0
     in_signoff = False
     for i, item in enumerate(data["blocks"]):
         if len(set(item) & {"image", "h2", "p"}) != 1:
             raise ValueError(f"第 {i+1} 个内容块只能有一个类型")
+        if "is_case" in item and ("h2" not in item or not isinstance(item["is_case"], bool)):
+            raise ValueError("is_case 只能用于小标题，值为 true 或 false")
         signoff = item.get("signoff", False)
         if not isinstance(signoff, bool) or (signoff and "p" not in item):
             raise ValueError("signoff 只能用于文字段落，值为 true 或 false")
@@ -206,8 +209,10 @@ def render(root, data, dest):
             if not isinstance(refs, list) or not refs or not set(refs) <= sources.keys():
                 raise ValueError(f"请核对本节依据 {heading}")
             likes = item.get("likes", item.get("likes_min"))
-            if "万赞" in title and (type(likes) is not int or likes < 10000):
-                raise ValueError(f"标题承诺万赞，请核对热度或改题 {heading}")
+            if item.get("is_case", True):
+                case_count += 1
+                if "万赞" in title and (type(likes) is not int or likes < 10000):
+                    raise ValueError(f"标题承诺万赞，请核对热度或改题 {heading}")
             section_count += 1
             markup, md = f'<h2 style="{HEADING}">{escape(heading)}</h2>', "## " + heading
             outline.extend([md, angle, "依据　" + "、".join(refs)])
@@ -232,11 +237,13 @@ def render(root, data, dest):
         raise ValueError("需要正文和配图")
     if not section_count:
         outline.append("全文依据　" + "、".join(sources))
-        if "万赞" in title:
-            likes = data.get("likes", data.get("likes_min"))
-            if type(likes) is not int or likes < 10000:
-                raise ValueError("请核对单篇点赞数据或改题")
-    if data.get("expected_cases", section_count or 1) != (section_count or 1):
+    if not case_count and "万赞" in title:
+        likes = data.get("likes", data.get("likes_min"))
+        if type(likes) is not int or likes < 10000:
+            raise ValueError("请核对单篇点赞数据或改题")
+    # An unsectioned story counts as one. Supplementary headings do not add cases.
+    actual_cases = case_count if section_count else 1
+    if data.get("expected_cases", actual_cases) != actual_cases:
         raise ValueError("案例数量与预期不符")
 
     def save(filename, content):
@@ -255,7 +262,7 @@ def render(root, data, dest):
               '<meta name="viewport" content="width=device-width,initial-scale=1">'
               f'<title>{escape(title)}</title><style>{CSS}</style></head><body>')
     # Keep short product identifiers together without changing the title text.
-    heading = re.sub(r'(?<![\w-])[a-zA-Z][a-zA-Z0-9]{0,7}-[0-9][a-zA-Z0-9.]{0,7}',
+    heading = re.sub(r'(?<![A-Za-z0-9_-])[A-Za-z][A-Za-z0-9]{0,7}-[A-Za-z0-9][A-Za-z0-9.]{0,7}(?![A-Za-z0-9_-])',
                      r'<span style="white-space:nowrap">\g<0></span>', escape(title))
     byline = (f'<main><h1>{heading}</h1><div class="by">{escape(account)}'
               f'<time>{day.year}年{day.month}月{day.day}日</time></div>')
