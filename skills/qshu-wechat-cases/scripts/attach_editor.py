@@ -60,13 +60,13 @@ class Pictures(HTMLParser):
 CSS = """
 main{max-width:672px;padding:0 0 64px}
 body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-#title{margin:20px 16px;font-weight:700;font-family:inherit;
+#title{__TITLE_ALIGN__margin:20px 16px;font-weight:700;font-family:inherit;
  font-size:24px;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
-#body,#body p,#body div{font-size:15px;color:#333;line-height:1.75;letter-spacing:1px;text-align:left}
+#body,#body p,#body div{font-size:15px;color:#333;__BODY_TYPE__;text-align:left}
 #body{padding:0 16px;overflow-wrap:anywhere}
 #body p,#body div{margin:8px 0 16px}
 #body h2,#body h2:first-of-type,#body h2:last-of-type,#body h2:has(+h3),#body h3,#body h4{
- color:#3fa080;font-size:18px;font-weight:700;line-height:1.55;letter-spacing:.4px;margin:32px 0 14px}
+ color:#3fa080;font-size:18px;font-weight:700;line-height:1.55;__HEADING_TYPE__;margin:32px 0 14px}
 #body h2+h3{margin-top:0}
 #body a{letter-spacing:0;color:#286e59;border:0;text-decoration:underline;text-underline-offset:3px}
 #body p>a:only-child{display:block;text-wrap:balance}
@@ -135,6 +135,15 @@ def once(text, before, after):
     return text.replace(before, after)
 
 
+def editor_css(account):
+    qshu = account.strip() == "Q叔未来事务所"
+    css = once(CSS, "__TITLE_ALIGN__", "text-align:left;" if qshu else "")
+    css = once(css, "__BODY_TYPE__", "line-height:1.9;letter-spacing:1.7px" if qshu
+               else "line-height:1.75;letter-spacing:1px")
+    return once(css, "__HEADING_TYPE__", "letter-spacing:.35px;text-align:left" if qshu
+                else "letter-spacing:.4px")
+
+
 def attach(root, editor, account, port):
     root = root.resolve(strict=True)
     builder = editor.expanduser().resolve() / "scripts" / "build_editable_draft.py"
@@ -166,7 +175,7 @@ def attach(root, editor, account, port):
         page = once(page, "title: numeric ? '' : text", "title: ''")
         page = once(page, "key: text, title: text, paragraphs:", "key: text, title: '', paragraphs:")
         page = page.replace("title.textContent=data.title;", TITLE, 1)
-        page = once(page, "</style>", CSS + images.css() + "</style>")
+        page = once(page, "</style>", editor_css(account) + images.css() + "</style>")
         button = '<button type="button" id="viewMode" aria-pressed="false">手机预览</button>'
         page = once(page, '<button id="insertImage"', button + '<button id="insertImage"')
         byline = '<div id="mobileAuthor">' + html.escape(account) + '</div>'

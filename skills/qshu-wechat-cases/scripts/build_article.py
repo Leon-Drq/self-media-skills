@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image, ImageChops, ImageSequence
 
-BASE = "padding:0 16px;color:#333;font-size:15px;line-height:1.75;letter-spacing:1px;overflow-wrap:anywhere"
+BASE = "padding:0 16px;color:#333;font-size:15px;{};overflow-wrap:anywhere"
 PARA = "margin:8px 0 16px"
 HEADING = "margin:32px 0 14px;font-weight:700;color:#3fa080;font-size:18px;letter-spacing:.35px;line-height:1.55;text-wrap:balance"
 CAPTION = "margin:6px 0 18px;text-align:center;color:#666;font-size:13px;letter-spacing:.25px;line-height:1.65"
@@ -172,6 +172,11 @@ def picture_spacing(blocks):
 
 def render(root, data, dest):
     title, account = required(data, "title"), data.get("account", "").strip() or "图文试稿"
+    qshu = account == "Q叔未来事务所"
+    typography = ("line-height:1.9;letter-spacing:1.7px;text-align:left" if qshu
+                  else "line-height:1.75;letter-spacing:1px")
+    heading_style = HEADING + (";text-align:left" if qshu else "")
+    title_style = ' style="text-align:left"' if qshu else ""
     day = date.fromisoformat(required(data, "date"))
     sources = audit_sources(data)
     if not sources:
@@ -214,7 +219,7 @@ def render(root, data, dest):
                 if "万赞" in title and (type(likes) is not int or likes < 10000):
                     raise ValueError(f"标题承诺万赞，请核对热度或改题 {heading}")
             section_count += 1
-            markup, md = f'<h2 style="{HEADING}">{escape(heading)}</h2>', "## " + heading
+            markup, md = f'<h2 style="{heading_style}">{escape(heading)}</h2>', "## " + heading
             outline.extend([md, angle, "依据　" + "、".join(refs)])
             if "likes" in item:
                 outline.append(f"点赞数　{item['likes']}，口径见核验记录")
@@ -257,14 +262,14 @@ def render(root, data, dest):
         encoded = base64.b64encode(path.read_bytes()).decode("ascii")
         return f'src="data:{mime};base64,{encoded}"'
 
-    article = f'<section style="{BASE}">\n' + "\n".join(body) + "\n</section>"
+    article = f'<section style="{BASE.format(typography)}">\n' + "\n".join(body) + "\n</section>"
     prefix = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
               '<meta name="viewport" content="width=device-width,initial-scale=1">'
               f'<title>{escape(title)}</title><style>{CSS}</style></head><body>')
     # Keep short product identifiers together without changing the title text.
     heading = re.sub(r'(?<![A-Za-z0-9_-])[A-Za-z][A-Za-z0-9]{0,7}-[A-Za-z0-9][A-Za-z0-9.]{0,7}(?![A-Za-z0-9_-])',
                      r'<span style="white-space:nowrap">\g<0></span>', escape(title))
-    byline = (f'<main><h1>{heading}</h1><div class="by">{escape(account)}'
+    byline = (f'<main><h1{title_style}>{heading}</h1><div class="by">{escape(account)}'
               f'<time>{day.year}年{day.month}月{day.day}日</time></div>')
     end = '</main></body></html>'
     offline = re.sub(r'src="(配图/\d+\.[a-z]+)"', embed, article)
