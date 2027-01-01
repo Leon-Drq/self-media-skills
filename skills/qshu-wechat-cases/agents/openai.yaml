@@ -1,4 +1,4 @@
 interface:
   display_name: "Q叔的公众号案例分享"
-  short_description: "写有真实配图的公众号文章，生活趣闻学量子位追问，模型发布参考 Max，也能盘点玩法和复盘草稿"
+  short_description: "按 Max 的逻辑组织科技新闻和案例，借鉴量子位的叙事节奏，用 Q叔的视角讲给朋友听，配真实图片"
   default_prompt: "请用 $qshu-wechat-cases 把这个主题写成一篇带真实配图、能直接阅读和编辑的公众号文章。"

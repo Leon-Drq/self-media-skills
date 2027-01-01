@@ -6,7 +6,7 @@
 
 | 技能 | 用途 |
 | --- | --- |
-| [Q叔的公众号案例分享](skills/qshu-wechat-cases/SKILL.md) | 把科技新闻、AI 玩法或口播写成公众号图文。[生活趣闻](skills/qshu-wechat-cases/references/qbitai.md)参考量子位，从身边的麻烦追到实验、读者疑问和复测。模型发布稿用真实测评和递进案例讲清改进，收尾交代价格与入口。玩法盘点从画面切入。附可编辑稿、离线图文及素材包，支持微信草稿复盘 |
+| [Q叔的公众号案例分享](skills/qshu-wechat-cases/SKILL.md) | 把科技新闻、模型发布、行业预测、生活趣闻和 AI 玩法写成图文。用 Max 的报道逻辑组织材料，借鉴[量子位的叙事节奏](skills/qshu-wechat-cases/references/qbitai.md)，从 Q叔读者的日常讲清变化。附可编辑稿、离线图文和素材包，支持微信草稿复盘 |
 | [DrqWrite](skills/drqwrite/SKILL.md) | 将公众号文章或话题素材写成视频号口播稿，前五秒点出痛点，用素材讲清依据，每段三到四句，数字用汉字 |
 | [X 链接转口播](skills/x-to-koubo/SKILL.md) | 发一条 X 或 Twitter 帖子链接，核对原帖、演示和关键数据，生成约 60 秒的中文口播稿，附标题、封面短句、画面提示和来源 |
 | [百万播放爆款开头](skills/million-view-opening-hooks/SKILL.md) | 使用连环否定、一招搞定、只问不答、树立敌人、放大损失五种结构，设计黄金 3 秒和前 12 秒承接 |
